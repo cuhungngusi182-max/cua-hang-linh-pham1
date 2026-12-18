@@ -1,28 +1,28 @@
 /* =========================================================
-   CỬA HÀNG LINH PHẠM — STYLE.CSS HOÀN CHỈNH
+   CỬA HÀNG LINH PHẠM — STYLE.CSS BẢN CHỐT (FULL)
    ========================================================= */
 
 :root {
-  --bg-page: #f3f5f9;
+  --bg-page: #f2f5f9;
   --surface: #ffffff;
   --surface-soft: #f8fafc;
   --ink: #0f172a;
   --muted: #475569;
   --line: rgba(15, 23, 42, 0.08);
-  --line-strong: rgba(15, 23, 42, 0.14);
+  --line-hover: rgba(255, 107, 0, 0.36);
 
   --accent: #ff6b00;
   --accent-deep: #d95300;
-  --accent-soft: rgba(255, 107, 0, 0.12);
+  --accent-soft: rgba(255, 107, 0, 0.11);
   --navy: #0b1220;
   --navy-2: #162238;
 
   --radius-sm: 10px;
   --radius-md: 16px;
-  --radius-lg: 22px;
-  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 24px 54px rgba(15, 23, 42, 0.14);
+  --radius-lg: 20px;
+  --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 14px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.13);
 }
 
 *,
@@ -40,7 +40,7 @@ body {
   font-family: "Be Vietnam Pro", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   background: var(--bg-page);
   color: var(--ink);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -55,19 +55,19 @@ a {
 }
 
 .container {
-  width: min(1140px, calc(100% - 32px));
+  width: min(1160px, calc(100% - 32px));
   margin: 0 auto;
 }
 
-/* ---------------- Header & Navigation ---------------- */
+/* ---------------- Header & Nav ---------------- */
 header,
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: rgba(11, 18, 32, 0.86);
+  z-index: 60;
+  background: rgba(11, 18, 32, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -76,19 +76,16 @@ header,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 68px;
+  flex-wrap: wrap;
+  gap: 14px;
+  min-height: 66px;
 }
 
 .brand,
 .logo {
   font-weight: 800;
   font-size: 1.05rem;
-  letter-spacing: -0.01em;
   color: #fff;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
 }
 
 .brand span,
@@ -108,30 +105,28 @@ header,
   border-radius: 999px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: rgba(241, 245, 249, 0.88);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  color: rgba(241, 245, 249, 0.9);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
   background: var(--accent);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
+  color: #fff;
   transform: translateY(-1px);
 }
 
-/* ---------------- Hero Banner sang & có chiều sâu ---------------- */
+/* ---------------- Hero Banner ---------------- */
 .hero {
   position: relative;
   overflow: hidden;
-  color: #ffffff;
-  padding: 112px 0 96px;
+  color: #fff;
+  padding: 96px 0 84px;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 18%, rgba(255, 133, 46, 0.26), transparent 52%),
+    radial-gradient(circle at 50% 20%, rgba(255, 133, 46, 0.24), transparent 55%),
     linear-gradient(180deg, rgba(11, 18, 32, 0.56) 0%, rgba(11, 18, 32, 0.84) 100%),
     url("hinhnha.jpg") center / cover no-repeat;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .hero .container {
@@ -148,22 +143,20 @@ header,
   color: #ffd7ba;
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  padding: 7px 16px;
+  padding: 6px 15px;
   border-radius: 999px;
-  margin-bottom: 18px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  margin-bottom: 16px;
 }
 
 .hero h1 {
-  margin: 0 auto 14px;
-  font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+  margin: 0 auto 12px;
+  font-size: clamp(2.15rem, 4.3vw, 3.25rem);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.025em;
-  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.02em;
+  text-shadow: 0 8px 26px rgba(0, 0, 0, 0.48);
 }
 
 .hero h1 span {
@@ -171,20 +164,10 @@ header,
 }
 
 .hero p {
-  max-width: 690px;
-  margin: 0 auto 28px;
-  font-size: 1.03rem;
+  max-width: 700px;
+  margin: 0 auto 24px;
   color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
-}
-
-/* Cụm nút CTA trong Hero */
-.hero-actions,
-.hero .btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
 }
 
 .hero a[href^="tel:"],
@@ -195,26 +178,25 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 11px 20px;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   border: 0;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
-.hero a[href^="tel:"],
-.btn-primary {
+.hero a[href^="tel:"] {
   background: linear-gradient(135deg, #ff7b1a 0%, #e55300 100%);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+  box-shadow: 0 10px 22px rgba(255, 107, 0, 0.32);
 }
 
 .hero a[href*="facebook"] {
   background: linear-gradient(135deg, #2589ff 0%, #1463d8 100%);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(29, 114, 242, 0.34);
+  box-shadow: 0 10px 22px rgba(29, 114, 242, 0.32);
 }
 
 .hero a[href^="tel:"]:hover,
@@ -223,73 +205,129 @@ button {
 button:hover {
   transform: translateY(-2px);
   filter: brightness(1.05);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
 }
 
-/* ---------------- Sections & Cards ---------------- */
+/* ---------------- Khu vực điểm mạnh & Danh mục trang chủ ---------------- */
 section {
-  padding: 56px 0;
+  padding: 40px 0;
 }
 
-.section-title,
-h2.section-heading {
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
+section h2,
+.section-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin: 0 0 24px;
   color: var(--ink);
 }
 
+section > .container > p:first-of-type,
+.section-sub {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+/* Gom các khối highlight / danh mục thành lưới thẻ gọn đẹp */
+.highlights,
+.features,
+.category-grid,
+.categories,
+.menu-grid,
 .grid,
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 18px;
 }
 
-.card,
-.service-card {
+/* Nếu danh mục là các thẻ link/card xếp liên tiếp trong container */
+section .container > a,
+section .container > .category-card,
+section .container > .cat-card,
+section .container > .card,
+section .container > .service-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 22px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-.card:hover,
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(255, 107, 0, 0.32);
+/* Ép grid khi section có nhiều thẻ card/link trực tiếp */
+section:has(> .container > a + a + a),
+section:has(> .container > .card + .card) {
+  & > .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+}
+
+section .container > :is(a, .category-card, .cat-card, .card, .service-card):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--line-hover);
+}
+
+section :is(h3, .card-title) {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Nút/dòng "Xem chi tiết ->" nhìn như pill action */
+a[href$=".html"]:not(.nav-links a):not(.brand):not(.logo) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+a[href$=".html"]:not(.nav-links a):not(.brand):not(.logo):hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateX(2px);
 }
 
 /* ---------------- Trang danh mục (nhot.html, xe-dien.html...) ---------------- */
 .product-row {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
+  grid-template-columns: 1.3fr 0.85fr;
   gap: 24px;
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .product-row:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(255, 107, 0, 0.28);
+  border-color: var(--line-hover);
 }
 
 .product-info h3 {
-  margin: 10px 0 10px;
-  font-size: 1.32rem;
+  margin: 10px 0 8px;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: var(--ink);
 }
 
 .info-block {
@@ -311,47 +349,44 @@ h2.section-heading {
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.2px;
 }
 
+/* Ảnh sản phẩm nền trắng không bao giờ bị cắt cụt */
 .product-media {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--surface-soft);
+  background: #ffffff;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .product-media img {
   width: 100%;
-  height: 240px;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  transition: transform 0.35s ease;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
 }
 
-.product-row:hover .product-media img {
-  transform: scale(1.03);
-}
-
-/* ---------------- Footer sang & gọn ---------------- */
+/* ---------------- Footer ---------------- */
 footer {
-  margin-top: 64px;
+  margin-top: 56px;
   background: linear-gradient(180deg, var(--navy-2) 0%, var(--navy) 100%);
   color: #e2e8f0;
   border-top: 3px solid var(--accent);
-  padding: 44px 0;
+  padding: 40px 0;
 }
 
 footer h3 {
-  margin: 0 0 10px;
-  font-size: 1.25rem;
-  font-weight: 800;
+  margin: 0 0 8px;
   color: #fff;
 }
 
 footer p {
   margin: 6px 0;
-  color: rgba(226, 232, 240, 0.86);
+  color: rgba(226, 232, 240, 0.88);
 }
 
 footer a {
@@ -359,20 +394,10 @@ footer a {
   font-weight: 600;
 }
 
-footer a:hover {
-  text-decoration: underline;
-}
-
-.footer-note {
-  margin-top: 14px;
-  font-size: 0.9rem;
-  color: rgba(148, 163, 184, 0.95);
-}
-
 /* ---------------- Responsive ---------------- */
 @media (max-width: 820px) {
   .hero {
-    padding: 86px 0 76px;
+    padding: 76px 0 64px;
   }
 
   .product-row {
@@ -381,6 +406,6 @@ footer a:hover {
   }
 
   .product-media img {
-    height: 210px;
+    height: 200px;
   }
 }
