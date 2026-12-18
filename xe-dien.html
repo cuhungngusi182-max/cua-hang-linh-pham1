@@ -40,7 +40,7 @@
                     <div class="info-block"><strong>Tác dụng:</strong> Vận hành êm ái, dễ sử dụng, chi phí sạc điện thấp hơn nhiều so với đổ xăng.</div>
                 </div>
                 <div class="product-media">
-                    <img src="images/xedien1.jpg" alt="Xe điện Santosa">
+                    <img src="xedien1.jpg" alt="Xe điện Santosa">
                 </div>
             </div>
 
@@ -52,7 +52,7 @@
                     <div class="info-block"><strong>Tác dụng:</strong> Kiểu dáng trẻ trung, tiết kiệm điện và dễ bảo dưỡng phụ tùng tại tiệm.</div>
                 </div>
                 <div class="product-media">
-                    <img src="images/xedien2.jpg" alt="Xe điện Aibike">
+                    <img src="xedien2.jpg" alt="Xe điện Aibike">
                 </div>
             </div>
 
@@ -64,7 +64,7 @@
                     <div class="info-block"><strong>Tác dụng:</strong> Chạy mượt, ít hỏng vặt và dễ dàng thay thế bình ắc quy, lốp, phanh.</div>
                 </div>
                 <div class="product-media">
-                    <img src="images/xedien3.jpg" alt="Xe điện TTfair">
+                    <img src="xedien3.jpg" alt="Xe điện TTfair">
                 </div>
             </div>
 
@@ -76,7 +76,7 @@
                     <div class="info-block"><strong>Tác dụng:</strong> Phục hồi quãng đường di chuyển xa, lên dốc khỏe và sạc đầy ổn định.</div>
                 </div>
                 <div class="product-media">
-                    <img src="images/images (2).jpg" alt="Bình ắc quy xe điện">
+                    <img src="images (2).jpg" alt="Bình ắc quy xe điện">
                 </div>
             </div>
 
@@ -88,7 +88,7 @@
                     <div class="info-block"><strong>Tác dụng:</strong> Bám đường tốt, giảm nguy cơ cán đinh và chạy êm ái hơn.</div>
                 </div>
                 <div class="product-media">
-                    <img src="images/images (9).jpg" alt="Vỏ xe điện">
+                    <img src="images (9).jpg" alt="Vỏ xe điện">
                 </div>
             </div>
 
@@ -100,7 +100,7 @@
                     <div class="info-block"><strong>Tác dụng:</strong> Đảm bảo phanh ăn, dừng xe kịp thời và an toàn cho học sinh, người lớn tuổi.</div>
                 </div>
                 <div class="product-media">
-                    <img src="images/images (10).jpg" alt="Bố thắng xe điện">
+                    <img src="images (10).jpg" alt="Bố thắng xe điện">
                 </div>
             </div>
 
@@ -112,7 +112,7 @@
                     <div class="info-block"><strong>Tác dụng:</strong> Giúp bánh xe lăn nhẹ, đỡ hao điện hơn và không phát ra tiếng kêu lạ.</div>
                 </div>
                 <div class="product-media">
-                    <img src="images/images (11).jpg" alt="Bạc đạn xe điện">
+                    <img src="images (11).jpg" alt="Bạc đạn xe điện">
                 </div>
             </div>
 
@@ -127,85 +127,5 @@
         </div>
     </footer>
 
-</footer>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("img").forEach((img) => {
-    const rawSrc = img.getAttribute("src") || "";
-    const fileName = rawSrc.split("/").pop();
-    const candidates = [
-      rawSrc,
-      fileName,
-      encodeURI(fileName),
-      `images/${fileName}`,
-      `images/${encodeURI(fileName)}`
-    ].filter(Boolean);
-
-    let idx = 0;
-    img.addEventListener("error", function handleErr() {
-      idx += 1;
-      if (idx < candidates.length) {
-        img.src = candidates[idx];
-      } else {
-        img.removeEventListener("error", handleErr);
-      }
-    });
-  });
-});
-</script>
-<script>
-(function () {
-  function encodeFilePath(path) {
-    return path
-      .split("/")
-      .map((part, i) => (i === 0 && part === "" ? "" : encodeURIComponent(decodeURIComponent(part))))
-      .join("/");
-  }
-
-  function buildCandidates(rawSrc) {
-    const clean = (rawSrc || "").trim().replace(/^\/+/, "");
-    if (!clean) return [];
-    const fileName = clean.split("/").pop();
-    const list = [
-      clean,
-      encodeFilePath(clean),
-      fileName,
-      encodeFilePath(fileName),
-      `images/${fileName}`,
-      `images/${encodeFilePath(fileName)}`
-    ];
-    return [...new Set(list.filter(Boolean))];
-  }
-
-  function attachFallback(img) {
-    const candidates = buildCandidates(img.getAttribute("src"));
-    if (!candidates.length) return;
-    let index = 0;
-
-    function tryNext() {
-      index += 1;
-      if (index < candidates.length) {
-        img.src = candidates[index];
-      } else {
-        img.removeEventListener("error", tryNext);
-      }
-    }
-
-    img.addEventListener("error", tryNext);
-    if (img.complete && img.naturalWidth === 0) {
-      img.src = candidates[0];
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("img").forEach(attachFallback);
-
-    document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
-      const digits = (a.getAttribute("href") || "").replace(/[^+\d]/g, "");
-      if (digits) a.setAttribute("href", `tel:${digits}`);
-    });
-  });
-})();
-</script>
+</body>
 </html>
