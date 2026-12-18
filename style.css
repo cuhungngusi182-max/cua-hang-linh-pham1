@@ -94,10 +94,13 @@ body {
 
 /* Hero Banner sang & gọn */
 .hero {
-    color: white;
-    padding: 96px 0 88px;
-    text-align: center;
-    position: relative;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.58)),
+    url("hinhnha.jpg") center / cover no-repeat;
+  color: white;
+  padding: 96px 0 88px;
+  text-align: center;
+  position: relative;
 }
 
 .hero-tag {
