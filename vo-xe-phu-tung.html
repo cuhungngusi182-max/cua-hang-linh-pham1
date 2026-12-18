@@ -154,5 +154,58 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
-</body>
+<script>
+(function () {
+  function encodeFilePath(path) {
+    return path
+      .split("/")
+      .map((part, i) => (i === 0 && part === "" ? "" : encodeURIComponent(decodeURIComponent(part))))
+      .join("/");
+  }
+
+  function buildCandidates(rawSrc) {
+    const clean = (rawSrc || "").trim().replace(/^\/+/, "");
+    if (!clean) return [];
+    const fileName = clean.split("/").pop();
+    const list = [
+      clean,
+      encodeFilePath(clean),
+      fileName,
+      encodeFilePath(fileName),
+      `images/${fileName}`,
+      `images/${encodeFilePath(fileName)}`
+    ];
+    return [...new Set(list.filter(Boolean))];
+  }
+
+  function attachFallback(img) {
+    const candidates = buildCandidates(img.getAttribute("src"));
+    if (!candidates.length) return;
+    let index = 0;
+
+    function tryNext() {
+      index += 1;
+      if (index < candidates.length) {
+        img.src = candidates[index];
+      } else {
+        img.removeEventListener("error", tryNext);
+      }
+    }
+
+    img.addEventListener("error", tryNext);
+    if (img.complete && img.naturalWidth === 0) {
+      img.src = candidates[0];
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("img").forEach(attachFallback);
+
+    document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+      const digits = (a.getAttribute("href") || "").replace(/[^+\d]/g, "");
+      if (digits) a.setAttribute("href", `tel:${digits}`);
+    });
+  });
+})();
+</script>
 </html>
