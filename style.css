@@ -162,8 +162,8 @@ header,
 .hero p {
   max-width: 700px;
   margin: 0 auto 24px;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
 }
 
 .hero a[href^="tel:"],
@@ -397,6 +397,25 @@ footer a {
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 820px) {
+  .hero {
+    padding: 76px 0 64px;
+    background:
+      linear-gradient(180deg, rgba(7, 12, 24, 0.78) 0%, rgba(7, 12, 24, 0.92) 100%),
+      url("hinhnha.jpg") center / cover no-repeat;
+  }
+
+  .hero p {
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.65;
+    color: #ffffff;
+    background: rgba(7, 12, 24, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  }
+
   .category-grid,
   .categories,
   .menu-grid,
